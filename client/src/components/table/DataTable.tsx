@@ -1,0 +1,192 @@
+import { getNestedValue } from "@/lib/other";
+import { OperationStatus } from "@/types/form";
+import { Stack } from "@fluentui/react";
+import {
+  Card,
+  CardHeader,
+  MessageBar,
+  MessageBarBody,
+  Spinner,
+  Table,
+  TableBody,
+  TableCell,
+  TableCellLayout,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+  Text,
+} from "@fluentui/react-components";
+import { Database48Regular } from "@fluentui/react-icons";
+import { ReactNode, useEffect, useState } from "react";
+import { RefreshButton } from "../predefined/Buttons";
+
+export interface TableColType<T> {
+  key: string;
+  name: string;
+  fieldName: keyof T | string;
+  icon?: React.ReactNode;
+  minWidth?: number;
+  isResizable?: boolean;
+  onRender?: (item: T) => React.ReactNode;
+}
+
+export type DataTableTREEPropsType<T> = {
+  title?: string;
+  columns?: TableColType<T>[];
+  fetchFn?: (...args: any) => Promise<T[]>;
+  NoDataText?: string;
+  queries?: any;
+  extra?: ReactNode;
+  filterForm?: (props: any) => ReactNode;
+};
+const DataTableFOUR = <T extends Record<string, any>>({
+  title,
+  fetchFn,
+  columns,
+  NoDataText,
+  queries,
+  extra,
+  filterForm,
+}: DataTableTREEPropsType<T>) => {
+  const [loading, setLoading] = useState<OperationStatus<T>>({
+    status: "loading",
+    message: "Loading data...",
+    options: {},
+  });
+  const [data, setData] = useState<T[]>([]);
+
+  const getData = async () => {
+    setLoading({
+      status: "loading",
+      message: "Loading data...",
+    });
+    try {
+      if (fetchFn) {
+        const data = await fetchFn(queries);
+        setData(data.map((i: any) => ({ ...i, key: i._id })) ?? []);
+      }
+      setLoading({
+        status: "success",
+        message: "Data fetched successfully",
+      });
+    } catch (err: any) {
+      setLoading({
+        status: "error",
+        message: err.message ?? "Unknown error occured when fetching data.",
+      });
+    }
+  };
+  const setOption = (o: any) => setLoading((p) => ({ ...p, options: o }));
+  useEffect(() => {
+    getData();
+  }, []);
+  if (!columns) throw new Error("columns is undefined or null");
+  return (
+    <Stack tokens={{ childrenGap: 16 }}>
+      {filterForm && <Stack.Item>{filterForm(setOption)}</Stack.Item>}
+      <Stack.Item>
+        <Card style={{ padding: "16px 0", height: "100%" }}>
+          <CardHeader
+            header={
+              <Stack horizontal style={{ paddingInline: 16, width: "100%" }}>
+                <Stack.Item grow>{title}</Stack.Item>
+                <Stack.Item>{extra}</Stack.Item>
+                <Stack.Item>
+                  <RefreshButton
+                    size="small"
+                    appearance="subtle"
+                    onClick={getData}
+                  />
+                </Stack.Item>
+              </Stack>
+            }
+          />
+          {loading.status === "loading" ? (
+            <Stack
+              horizontalAlign="center"
+              verticalAlign="center"
+              verticalFill
+              style={{ padding: 16 }}
+            >
+              <Spinner size="extra-large" />
+            </Stack>
+          ) : loading.status === "error" ? (
+            <Stack
+              horizontalAlign="center"
+              verticalAlign="center"
+              verticalFill
+              tokens={{ childrenGap: 16 }}
+              style={{ padding: 16 }}
+            >
+              <MessageBar intent="error">
+                <MessageBarBody>{loading.message}</MessageBarBody>
+              </MessageBar>
+              <RefreshButton
+                size="small"
+                appearance="subtle"
+                onClick={getData}
+              />
+            </Stack>
+          ) : data?.length > 0 ? (
+            <Table
+              size="small"
+              aria-label="Table with small size"
+              style={{ minWidth: "475px" }}
+            >
+              <TableHeader>
+                <TableRow>
+                  {columns.map((column) => (
+                    <TableHeaderCell key={column.key}>
+                      <Stack
+                        horizontal
+                        verticalAlign="center"
+                        horizontalAlign="center"
+                      >
+                        <Stack.Item>{column.icon}</Stack.Item>
+                        <Stack.Item grow>{column.name}</Stack.Item>
+                      </Stack>
+                    </TableHeaderCell>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.map((item, index) => (
+                  <TableRow key={item._id ?? index}>
+                    {columns.map((column) => (
+                      <TableCell key={column.key}>
+                        <TableCellLayout>
+                          {column.onRender
+                            ? column.onRender(item)
+                            : getNestedValue(item, column.fieldName)}
+                        </TableCellLayout>
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : (
+            <Stack
+              horizontalAlign="center"
+              verticalAlign="center"
+              verticalFill
+              tokens={{ childrenGap: 12 }}
+            >
+              <Database48Regular />
+              <Text size={600} weight="bold">
+                {NoDataText ?? "No Data"}
+              </Text>
+              <RefreshButton
+                size="small"
+                appearance="subtle"
+                onClick={getData}
+              />
+            </Stack>
+          )}
+        </Card>
+      </Stack.Item>
+    </Stack>
+  );
+};
+
+export default DataTableFOUR;
