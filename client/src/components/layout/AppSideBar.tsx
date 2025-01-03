@@ -15,12 +15,11 @@ import {
   AppsFilled,
   AppsRegular,
   bundleIcon,
-  CalendarCheckmarkFilled,
-  CalendarCheckmarkRegular,
+  CalendarFilled,
+  CalendarRegular,
   CheckRegular,
   HomeFilled,
   HomeRegular,
-  ListRegular,
   PeopleFilled,
   PeopleRegular,
   PersonAddRegular,
@@ -37,10 +36,7 @@ import AppBanner from "./AppBanner";
 
 const HomeIcon = bundleIcon(HomeFilled, HomeRegular);
 const DashboardIcon = bundleIcon(AppsFilled, AppsRegular);
-const AppointmentIcon = bundleIcon(
-  CalendarCheckmarkFilled,
-  CalendarCheckmarkRegular
-);
+const Calendar = bundleIcon(CalendarFilled, CalendarRegular);
 const VisitorsIcon = bundleIcon(PeopleFilled, PeopleRegular);
 
 const LogOutIcon = bundleIcon(SignOutFilled, SignOutRegular);
@@ -62,11 +58,6 @@ const links: LinkType[] = [
     icon: <DashboardIcon />,
   },
   {
-    title: "Appointments",
-    path: "/appointments",
-    icon: <AppointmentIcon />,
-  },
-  {
     title: "Visitors",
     path: "/visitors/all-visitors",
     icon: <VisitorsIcon />,
@@ -79,7 +70,7 @@ const links: LinkType[] = [
   {
     title: "All the visits",
     path: "/check-in/all-checked-in",
-    icon: <ListRegular />,
+    icon: <Calendar />,
   },
   {
     path: "/check-in/check-in",

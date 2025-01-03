@@ -1,103 +1,59 @@
-"use client";
-
 import AppTopBar from "@/components/layout/AppTopBar";
 import {
-  IButtonStyles,
-  IconButton,
-  Stack,
-  Theme,
-  getTheme,
-} from "@fluentui/react";
-import { Text } from "@fluentui/react-components";
+  CardButtonProps,
+  CardButtonSkeleton,
+} from "@/components/usable/CardButton";
+import { Stack } from "@fluentui/react";
 import {
   AppsFilled,
   CalendarCheckmarkFilled,
   CheckFilled,
-  FluentIcon,
-  PenFilled,
   PeopleFilled,
   PersonAddFilled,
 } from "@fluentui/react-icons";
-import { FC } from "react";
-import { Link } from "react-router-dom";
+import { CSSProperties, lazy, Suspense } from "react";
 
-interface CardLink {
-  key: KeyType | string | number;
-  title?: string | null;
-  href?: string | null;
-  hidden?: string[];
-  icon?: FluentIcon | null;
-  color?: string | null;
+const CardButton = lazy(() => import("@/components/usable/CardButton"));
+
+interface CardGrid extends CardButtonProps {
+  flex?: CSSProperties["flex"];
   horizontal?: boolean | null;
-  children?: CardLink[] | null;
+  children?: CardGrid[] | null;
 }
 
-const buttonStyles = (
-  color: string | undefined | null,
-  theme: Theme
-): IButtonStyles => ({
-  root: {
-    width: "100%",
-    height: "100%",
-    transition: "transform 0.2s,color 0.3s,backgroundColor 0.3s,opacity 0.2s",
-    backdropFilter: "blur(10px)",
-    backgroundColor: color ?? "rgba(255, 255, 255, 0.7)",
-    color: "#fff",
-    borderRadius: 4,
-    border: `1px solid ${color ?? "rgba(255, 255, 255, 0.7)"}`,
-    boxShadow: theme.effects.elevation8,
-  },
-  rootHovered: {
-    color: color ?? "rgba(255, 255, 255, 0.7)",
-    transform: "scale(1.02)",
-    backgroundColor: "rgba(255, 255, 255, 0.7)",
-    border: `1px solid ${color ?? "rgba(255, 255, 255, 0.7)"}`,
-    boxShadow: theme.effects.elevation16,
-  },
-  rootPressed: {
-    color: color ?? "rgba(255, 255, 255, 0.7)",
-    opacity: 0.8,
-    transform: "scale(1)",
-    backgroundColor: "rgba(255, 255, 255, 0.0)",
-    border: `2px solid ${color ?? "rgba(255, 255, 255, 0.7)"}`,
-    boxShadow: theme.effects.elevation8,
-  },
-});
-
-const cards: CardLink = {
+const items: CardGrid = {
   key: "1",
   horizontal: true,
   children: [
     {
       key: "Dashboard",
-      title: "Dashboard",
-      href: "/dashboard",
-      icon: AppsFilled,
       color: "#03a9f4",
       children: [
         {
           key: "Dashboard",
           title: "Dashboard",
           href: "/dashboard",
-          icon: AppsFilled,
+          Icon: AppsFilled,
           color: "#03a9f4",
+          flex: 2,
         },
         {
           key: "3",
           horizontal: true,
+          flex: 1,
           children: [
             {
               key: "Visitors",
               title: "Visitors",
               href: "/visitors/all-visitors",
-              icon: PeopleFilled,
+              Icon: PeopleFilled,
               color: "#ff9800",
             },
             {
               key: "Register Visitor",
               title: "Add Visitor",
               href: "/paramters",
-              icon: PersonAddFilled,
+              Icon: PersonAddFilled,
               color: "#009688",
             },
           ],
@@ -110,43 +66,22 @@ const cards: CardLink = {
       children: [
         {
           key: "guest-check-in",
-          horizontal: true,
+          horizontal: false,
           children: [
             {
               key: "guest-check-in-list",
               title: "New Check-in",
               href: "/check-in/check-in",
               hidden: ["office"],
-              icon: CheckFilled,
-              color: "#4caf50",
+              Icon: CheckFilled,
+              color: "#00796B",
             },
             {
               key: "guest-check-in-form",
               title: "Checked-in visitors",
               href: "/check-in-list",
-              icon: CalendarCheckmarkFilled,
-              color: "#4caf50",
-            },
-          ],
-        },
-        {
-          key: "Apointments",
-          horizontal: true,
-          children: [
-            {
-              key: "apointments",
-              title: "Schedule Appoinment",
-              href: "/apointments",
-              hidden: ["agent"],
-              icon: PenFilled,
-              color: "#4caf50",
-            },
-            {
-              key: "new-apointments",
-              title: "Apointments",
-              href: "/apointments",
-              icon: CalendarCheckmarkFilled,
-              color: "#4caf50",
+              Icon: CalendarCheckmarkFilled,
+              color: "#00C853",
             },
           ],
         },
@@ -154,15 +89,8 @@ const cards: CardLink = {
     },
   ],
 };
-const CardsGrid: FC<CardLink> = ({
-  title,
-  href,
-  icon: Icon,
-  color,
-  horizontal,
-  children,
-}) => {
-  const theme = getTheme();
+
+const CardsGrid: React.FC<CardGrid> = ({ horizontal, children, ...rest }) => {
   if (children) {
     return (
       <Stack
@@ -175,14 +103,7 @@ const CardsGrid: FC<CardLink> = ({
         wrap
       >
         {children.map(({ key, ...rest }) => (
-          <Stack.Item
-            key={key}
-            styles={{
-              root: {
-                flex: 1,
-              },
-            }}
-          >
+          <Stack.Item key={key} style={{ flex: 1 }}>
             <CardsGrid {...rest} key={key} />
           </Stack.Item>
         ))}
@@ -190,28 +111,9 @@ const CardsGrid: FC<CardLink> = ({
     );
   } else {
     return (
-      <Link to={href ?? "/"} prefetch="intent">
-        <IconButton styles={buttonStyles(color, theme)}>
-          <Stack
-            verticalAlign="center"
-            horizontalAlign="center"
-            styles={{
-              root: {
-                width: "100%",
-                height: "100%",
-                padding: 16,
-                position: "relative",
-              },
-            }}
-            tokens={{ childrenGap: 16 }}
-          >
-            {Icon && <Icon fontSize={48} />}
-            <Text size={600} align="center">
-              {title}
-            </Text>
-          </Stack>
-        </IconButton>
-      </Link>
+      <Suspense fallback={<CardButtonSkeleton />}>
+        <CardButton {...rest} className={"fadeScaeIn"} />
+      </Suspense>
     );
   }
 };
@@ -222,20 +124,25 @@ export default function HomePage() {
       horizontalAlign="center"
       tokens={{ childrenGap: 16 }}
       className="fadeIn"
-      style={{ width: "100%", height: "100%" }}
+      style={{ flex: 1, height: "100%", width: "100%" }}
     >
       <Stack
         verticalAlign="stretch"
         horizontalAlign="stretch"
         tokens={{ childrenGap: 16 }}
-        style={{ padding: 16 }}
+        style={{
+          padding: 16,
+          height: "100%",
+          width: "100%",
+          maxWidth: "1000px",
+        }}
       >
         <Stack.Item>
           <AppTopBar showBanner />
         </Stack.Item>
-        <Stack.Item style={{ flex: 1 }}>
+        <Stack.Item style={{ flex: 1, width: "100%" }}>
           <div style={{ width: "100%", height: "100%", minHeight: 500 }}>
-            <CardsGrid {...cards} key={cards.key} />
+            <CardsGrid {...items} />
           </div>
         </Stack.Item>
       </Stack>

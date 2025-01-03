@@ -27,11 +27,11 @@ const SignUpFields: FieldProp<UserSignUpCredentials>[] = [
     type: "text",
     contentBefore: <PersonFilled />,
     validate: (value) => ({
-      isValide: !!value && value.length > 7,
+      isValide: !!value && value.length > 4,
       message: !value
         ? "Username is required"
-        : value.length < 8
-        ? "Username must be > 7"
+        : value.length < 5
+        ? "Username must be > 4"
         : null,
     }),
   },

@@ -40,7 +40,6 @@ export const checkInVisitor = async (
 };
 export const checkOutVisitor = async (values: VisitCheckOutFormDataType) => {
   try {
-    alert(JSON.stringify(values, null, 2));
     const res = await axiosInstance.post("/check-in/check-out", values);
     return res.data;
   } catch (error) {

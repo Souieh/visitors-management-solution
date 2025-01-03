@@ -1,8 +1,8 @@
 import { lazy } from "react";
 import PrivateRoute from "./components/PrivateRoute";
+import logToConsole from "./utils/logger";
 
 const HomePage = lazy(() => import("@/pages/Home"));
-
 const NotFoundPage = lazy(() => import("@/pages/Home"));
 
 const NewVisitorPage = lazy(() => import("@/pages/visitors/NewVisitor"));
@@ -18,6 +18,7 @@ const DashboardPage = lazy(() => import("./pages/Dashboard"));
 
 export interface AppRoute {
   path: string;
+  name?: string;
   element?: React.FC<any>;
   elementProps?: any;
   auth?: boolean; // Custom property to indicate if a route requires authentication
@@ -43,10 +44,12 @@ export const authRoutes: AppRoute[] = [
 export const mainRoutes: AppRoute[] = [
   {
     path: "/",
+    name: "Home",
     element: HomePage,
   },
   {
     path: "dashboard",
+    name: "Dashboard",
     element: DashboardPage,
   },
   {
@@ -54,6 +57,7 @@ export const mainRoutes: AppRoute[] = [
     children: [
       {
         path: "check-in",
+        name: "Check in",
         element: CheckInPage,
       },
       {
@@ -88,5 +92,25 @@ export const mainRoutes: AppRoute[] = [
     element: NotFoundPage,
   },
 ];
+
+export const locateRoute = (
+  pathname: string,
+  routes: AppRoute[],
+  parent?: string
+): AppRoute | undefined | null => {
+  for (let r of routes) {
+    if (r.children) {
+      const res = locateRoute(pathname, r.children, r.path);
+      if (!res) {
+        return res;
+      }
+    } else {
+      if ((parent ?? "/") + r.path === pathname) {
+        logToConsole(r);
+        return r;
+      }
+    }
+  }
+};
 
 export default { authRoutes, mainRoutes };

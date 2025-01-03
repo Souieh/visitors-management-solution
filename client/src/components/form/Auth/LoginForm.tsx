@@ -9,11 +9,11 @@ const LoginFields: FieldProp<UserLoginCredentials>[] = [
     type: "text",
     contentBefore: <PersonFilled />,
     validate: (value) => ({
-      isValide: !!value && value.length > 7,
+      isValide: !!value && value.length > 4,
       message: !value
         ? "Username is required"
-        : value.length < 8
-        ? "Username must be > 8"
+        : value.length < 5
+        ? "Username must be >= 5"
         : null,
     }),
   },
@@ -27,7 +27,7 @@ const LoginFields: FieldProp<UserLoginCredentials>[] = [
       message: !value
         ? "Password is required"
         : value.length < 8
-        ? "Password must be > 8"
+        ? "Password must be >= 8"
         : null,
     }),
   },

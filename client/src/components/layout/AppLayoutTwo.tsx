@@ -1,6 +1,7 @@
+import { locateRoute, mainRoutes } from "@/routes";
 import { Stack } from "@fluentui/react";
-import { makeStyles } from "@fluentui/react-components";
-import { PropsWithChildren } from "react";
+import { makeStyles, Text } from "@fluentui/react-components";
+import { PropsWithChildren, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import AppFooter from "./AppFooter";
@@ -19,7 +20,6 @@ const useStyles = makeStyles({
     flex: 1,
   },
   topbar: {
-    padding: "1rem",
     borderBottom: "1px solid lightgray",
     backgroundColor: "#fafafa",
     display: "flex",
@@ -65,6 +65,7 @@ const useStyles = makeStyles({
   },
   mainContent: {
     flexGrow: 1,
+    flex: 1,
     padding: "2px",
     overflow: "auto",
   },
@@ -74,22 +75,25 @@ const AppLayoutTwoMain = ({ children }: PropsWithChildren) => {
   const styles = useStyles();
   const { pathname } = useLocation();
 
-  if (["/", ""].includes(pathname.trim()))
-    return (
-      <div className={styles.appLayout}>
-        <main className={styles.mainContent}>{children}</main>
-      </div>
-    );
+  const isMenu = ["/", ""].includes(pathname.trim());
+  const PageTitle = useMemo(
+    () => locateRoute(pathname, mainRoutes)?.name,
+    [pathname]
+  );
   return (
     <div className={styles.appLayout}>
       {/* Sidebar */}
-      <div className={styles.sidebar}>
-        <AppSideBar />
-      </div>
-      <div className={styles.appSubLayout}>
-        <div className={styles.topbar}>
-          <AppTopBar />
+      {!isMenu && (
+        <div className={styles.sidebar}>
+          <AppSideBar />
         </div>
+      )}
+      <div className={styles.appSubLayout}>
+        {!isMenu && (
+          <div className={styles.topbar}>
+            <AppTopBar />
+          </div>
+        )}
 
         {/* Main Content */}
         <main className={styles.mainContent}>
@@ -103,12 +107,18 @@ const AppLayoutTwoMain = ({ children }: PropsWithChildren) => {
                 borderRadius: 8,
                 paddingTop: 16,
                 paddingBottom: 16,
+                flex: 1,
                 backgroundColor: "#e8e8e8",
               },
             }}
-            tokens={{ childrenGap: 28 }}
+            tokens={{ childrenGap: 16 }}
           >
-            <Stack.Item grow>{children}</Stack.Item>
+            {PageTitle && (
+              <Stack.Item style={{ paddingTop: "1rem", paddingInline: "1rem" }}>
+                <Text size={600}>{PageTitle}</Text>
+              </Stack.Item>
+            )}
+            <Stack.Item style={{ flex: 1 }}>{children}</Stack.Item>
             <Stack.Item>
               <AppFooter />
             </Stack.Item>

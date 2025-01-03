@@ -50,7 +50,7 @@ const LoginPage = () => {
       horizontalAlign="center"
       style={{ maxWidth: "400px", height: "100%", margin: "auto" }}
     >
-      <h2 style={{ textAlign: "center" }}>ONIL - Visitors Log</h2>
+      <h2 style={{ textAlign: "center" }}>Visitors manager</h2>
       <LoginForm onSubmit={handleSignupSubmit} formStatus={loading} />
     </Stack>
   );
