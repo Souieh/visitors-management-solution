@@ -4,7 +4,11 @@ import { Link } from "@fluentui/react-components";
 
 const AppFooter = () => {
   return (
-    <Stack verticalAlign="center" horizontalAlign="center">
+    <Stack
+      verticalAlign="center"
+      horizontalAlign="center"
+      style={{ padding: 8 }}
+    >
       <Link>Copy rights reserved @ 2024</Link>
     </Stack>
   );

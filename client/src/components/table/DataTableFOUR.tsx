@@ -33,7 +33,7 @@ export type DataTableTREEPropsType<T> = {
   title?: string;
   columns: TableColType<T | any>[];
   fetchFn?: (...args: any) => Promise<T[]>;
-  NoDataText?: string;
+  noDataRender?: any;
   queries?: any;
   extra?: ReactNode;
   filterForm?: (props: any) => ReactNode;
@@ -43,7 +43,7 @@ const DataTableFOUR = <T extends Record<string, any>>({
   title = "Data Table",
   fetchFn,
   columns,
-  NoDataText = "No Data",
+  noDataRender,
   queries,
   extra,
   filterForm,
@@ -164,7 +164,7 @@ const DataTableFOUR = <T extends Record<string, any>>({
                 ))}
               </TableBody>
             </Table>
-          ) : (
+          ) : !noDataRender ? (
             <Stack
               horizontalAlign="center"
               verticalAlign="center"
@@ -173,7 +173,7 @@ const DataTableFOUR = <T extends Record<string, any>>({
             >
               <Database48Regular />
               <Text size={600} weight="bold">
-                {NoDataText}
+                No Data
               </Text>
               <RefreshButton
                 size="small"
@@ -181,6 +181,8 @@ const DataTableFOUR = <T extends Record<string, any>>({
                 onClick={getData}
               />
             </Stack>
+          ) : (
+            noDataRender()
           )}
         </Card>
       </Stack.Item>

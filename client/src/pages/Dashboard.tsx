@@ -1,6 +1,7 @@
 import VisitorView from "@/components/display/VisitorView";
 import CheckOutForm from "@/components/form/visitor/CheckOutForm";
 import { TableColType } from "@/components/table/DataTableFOUR";
+import Result from "@/components/usable/Result";
 import { getCheckIn, getVisitors } from "@/lib/visitor";
 import { OperationStatus } from "@/types/form";
 import { VisitCheckInType } from "@/types/Visitor";
@@ -135,26 +136,47 @@ const DashboardPage: React.FC = () => {
     },
   ];
   return (
-    <div style={{ padding: "20px", display: "grid", gap: "20px" }}>
+    <Stack
+      style={{ padding: "20px", flex: 1, width: "100%" }}
+      tokens={{ childrenGap: 16 }}
+      horizontalAlign="stretch"
+    >
       {/* Check-In Stats Card */}
-      <Stack horizontal tokens={{ childrenGap: 16 }}>
-        {statsList.map((props) => (
-          <Stack.Item key={props.title} grow>
-            <StatsCard {...props} key={props.title} />
-          </Stack.Item>
-        ))}
-      </Stack>
+      <Stack.Item>
+        <Stack
+          horizontal
+          tokens={{ childrenGap: 16 }}
+          wrap
+          horizontalAlign="stretch"
+        >
+          {statsList.map((props) => (
+            <Stack.Item key={props.title} grow>
+              <StatsCard {...props} key={props.title} />
+            </Stack.Item>
+          ))}
+        </Stack>
+      </Stack.Item>
 
       {/* Visitors Card */}
-      <Suspense fallback={<LoadingPage />}>
-        <DataTable
-          fetchFn={getCheckIn}
-          queries={{ isCheckedOut: false }}
-          columns={columns}
-          title="Currently Check-in "
-        />
-      </Suspense>
-    </div>
+      <Stack.Item>
+        <Suspense fallback={<LoadingPage />}>
+          <DataTable
+            fetchFn={getCheckIn}
+            queries={{ isCheckedOut: false }}
+            columns={columns}
+            title="Currently Check-in "
+            noDataRender={() => (
+              <Result
+                title="No checked in visitors currently"
+                containerProps={{
+                  style: { border: "none", boxShadow: "none" },
+                }}
+              />
+            )}
+          />
+        </Suspense>
+      </Stack.Item>
+    </Stack>
   );
 };
 

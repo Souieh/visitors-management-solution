@@ -99,7 +99,7 @@ const CardsGrid: React.FC<CardGrid> = ({ horizontal, children, ...rest }) => {
           height: "100%",
           width: "100%",
         }}
-        tokens={{ childrenGap: 8 }}
+        tokens={{ childrenGap: 16 }}
         wrap
       >
         {children.map(({ key, ...rest }) => (
@@ -122,7 +122,7 @@ export default function HomePage() {
     <Stack
       verticalAlign="center"
       horizontalAlign="center"
-      tokens={{ childrenGap: 16 }}
+      tokens={{ childrenGap: 24 }}
       className="fadeIn"
       style={{ flex: 1, height: "100%", width: "100%" }}
     >

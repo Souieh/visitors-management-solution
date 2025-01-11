@@ -1,43 +1,13 @@
+import { useLayout } from "@/context/LayoutContext";
 import { Separator, Stack } from "@fluentui/react";
 import { Button, makeStyles } from "@fluentui/react-components";
 import { DismissRegular, NavigationFilled } from "@fluentui/react-icons";
-import { useState } from "react";
 import AppBanner from "./AppBanner";
 import AppNotification from "./AppNotification";
 import AppSideBar from "./AppSideBar";
 import AppUser from "./AppUser";
 
 const useStyles = makeStyles({
-  appLayout: {
-    display: "flex",
-    height: "100vh",
-  },
-  appSubLayout: {
-    display: "flex",
-    height: "100vh",
-    flexDirection: "column",
-    flex: 1,
-  },
-  topbar: {
-    padding: "1rem",
-    borderBottom: "1px solid lightgray",
-    backgroundColor: "#fafafa",
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem",
-  },
-  sidebar: {
-    padding: "1rem",
-    paddingTop: "3rem",
-    borderRight: "1px solid lightgray",
-    backgroundColor: "#fafafa",
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem",
-    "@media (max-width: 768px)": {
-      display: "none", // Hide sidebar on small screens
-    },
-  },
   mobileMenu: {
     display: "none",
     "@media (max-width: 768px)": {
@@ -45,72 +15,92 @@ const useStyles = makeStyles({
       position: "fixed",
       top: "0",
       left: "0",
-      backgroundColor: "#f3f3f3",
-      zIndex: 1009,
+      right: 0,
+      bottom: 0,
       width: "100vw",
       height: "100vh",
+
+      backgroundColor: "#f3f3f3",
+      zIndex: 9,
       overflowY: "auto",
-      padding: "1rem",
+      padding: "2rem",
     },
   },
   toggleButton: {
     display: "none",
     "@media (max-width: 768px)": {
-      display: "block",
+      display: "flex",
+      zIndex: 9,
+      padding: 0,
     },
   },
-  mainContent: {
-    flexGrow: 1,
-    padding: "2px",
-    overflow: "auto",
-  },
 });
+
 const AppTopBar = ({ showBanner = false }) => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { screenType, isSidebarVisible, toggleSidebar } = useLayout();
   const styles = useStyles();
   return (
-    <Stack
-      horizontal
-      horizontalAlign="stretch"
-      verticalAlign="center"
-      styles={{
-        root: {
+    <>
+      <Stack
+        horizontal
+        verticalAlign="center"
+        tokens={{ childrenGap: 8 }}
+        style={{
           padding: "1rem",
-          height: "60",
-          width: "100%",
           backdropFilter: "blur(10px)",
           backgroundColor: "#fafafa",
           borderRadius: 16,
-        },
-      }}
-    >
-      <Stack.Item>
-        {/* Mobile Menu */}
-        <Button
-          size="large"
-          className={styles.toggleButton}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          icon={isMobileMenuOpen ? <DismissRegular /> : <NavigationFilled />}
-        />
-        {isMobileMenuOpen && (
-          <div
-            className={styles.mobileMenu}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            style={{ padding: 48 }}
-          >
-            <AppSideBar />
-          </div>
+          zIndex: 9,
+        }}
+      >
+        {/** {!isMenu && (
+        <Stack.Item>
+          <Stack horizontal verticalAlign="center">
+            <Button
+              icon={<ArrowLeftRegular />}
+              onClick={() => navigate(-1)}
+              appearance="subtle"
+              shape="circular"
+            />
+            <AppBanner />
+            <Button
+              icon={<ArrowRightRegular />}
+              onClick={() => navigate(1)}
+              appearance="subtle"
+              shape="circular"
+            />
+          </Stack>
+        </Stack.Item>
+      )} */}
+        <Stack.Item style={{ flex: 1 }}>
+          {(showBanner || screenType === "mobile") && <AppBanner />}
+        </Stack.Item>
+        <Separator vertical />
+        <Stack.Item>
+          <AppNotification />
+        </Stack.Item>
+        <Stack.Item>
+          <AppUser />
+        </Stack.Item>
+        {screenType === "mobile" && (
+          <Stack.Item>
+            <Button
+              size="large"
+              appearance="subtle"
+              onClick={toggleSidebar}
+              icon={
+                isSidebarVisible ? <DismissRegular /> : <NavigationFilled />
+              }
+            />
+          </Stack.Item>
         )}
-      </Stack.Item>
-      <Stack.Item grow>{showBanner && <AppBanner />} </Stack.Item>
-      <Separator vertical />
-      <Stack.Item>
-        <AppNotification />
-      </Stack.Item>
-      <Stack.Item>
-        <AppUser />
-      </Stack.Item>
-    </Stack>
+      </Stack>
+      {isSidebarVisible && (
+        <div className={styles.mobileMenu} onClick={toggleSidebar}>
+          <AppSideBar />
+        </div>
+      )}
+    </>
   );
 };
 

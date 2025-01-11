@@ -23,14 +23,17 @@ const Result: React.FC<ResultProps> = ({
   title,
   message,
   extra,
+  containerProps,
 }) => {
   return (
     <Card
+      {...(containerProps ?? {})}
       style={{
         position: "relative",
         overflow: "hidden",
         maxWidth: 600,
         margin: "auto",
+        ...(containerProps?.style ?? {}),
       }}
     >
       <Stack

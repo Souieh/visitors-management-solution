@@ -7,7 +7,7 @@ import PrivateRoute from "./components/PrivateRoute";
 
 const NotFound = lazy(() => import("./pages/notfound"));
 
-const AppLayoutTwo = lazy(() => import("@/components/layout/AppLayoutTwo"));
+const AppLayoutTwo = lazy(() => import("@/components/layout/AppLayout"));
 const renderRoutes = (routes: AppRoute[]) => {
   return routes.map((route: AppRoute) => (
     <Route

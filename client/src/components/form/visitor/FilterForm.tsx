@@ -1,4 +1,3 @@
-import { validateVisitCheckOutFormData } from "@/lib/validator";
 import { checkOutVisitor } from "@/lib/visitor";
 import { CustomFieldType, CustomFormProps } from "@/types/form";
 import { VisitCheckOutFormDataType } from "@/types/Visitor";
@@ -46,7 +45,6 @@ const FilterForm: React.FC<propType> = (props) => {
       size="small"
       title="Filter"
       callBack={checkOutVisitor}
-      validator={validateVisitCheckOutFormData}
       initialValues={initialValues}
       fieldsConfig={fieldsConfig}
       hiddenButtons={["cancel", "refresh", "reset"]}

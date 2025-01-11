@@ -35,8 +35,8 @@ export interface CustomFieldType<T> {
 
 export interface CustomFormProps<T> {
   fieldsConfig: CustomFieldType<T | any>[]; // Fields configuration for the form
-  validator: (values: T | any) => { [key: string]: string | null };
-  callBack: (data: T | any) => Promise<T | any>;
+  validator?: (values: T | any) => { [key: string]: string | null };
+  callBack?: (data: T | any) => Promise<T | any>;
   title?: string;
   onSuccess?: (data: T | any) => void; // Callback on form success
   onCancel?: () => void; // Callback on form cancel

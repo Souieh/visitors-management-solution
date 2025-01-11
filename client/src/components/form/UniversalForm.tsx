@@ -43,7 +43,7 @@ const Form = <T,>({
   const [touched, setTouched] = useState<any>({});
   // Validate form data using Validator class
   const validateForm = () => {
-    const errors = validator(values);
+    const errors = validator ? validator(values) : {};
     setErrors(errors);
 
     return { isValid: !Object.values(errors).some((error) => !!error), errors }; // Returns true if no errors
