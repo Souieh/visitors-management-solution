@@ -2,6 +2,7 @@ const { BASE_NAME } = require("@/config/envConfig.js");
 const authRouter = require("./authRouter.js");
 const visitorRouter = require("./visitorRouter.js");
 const checkInRouter = require("./checkInRouter.js");
+const { verifyToken } = require("@/middlewares/authorizations.js");
 
 const initRoutes = (app) => {
   app.use(BASE_NAME, authRouter);
