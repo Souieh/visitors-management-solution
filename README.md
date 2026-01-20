@@ -1,17 +1,27 @@
 # Visitors Management Solution
 
 ## Overview
+
 The **Visitors Management Solution** is a comprehensive system designed to streamline the process of managing visitors for organizations. It includes the following components:
 
 1. **API**: A robust backend API that powers the entire solution.
 2. **Web Application**: A user-friendly web interface for administrators and staff.
 3. **Desktop Application**: A desktop application for on-premises visitor registration and management.
 
+   ![Auth](./docs/auth.png)
+
+   ![menu](docs/menu.png)
+
+   ![New Check-IN](docs/new-checkin.png)
+
+   ![New Visitor](docs/new-visitor.png)
+
 ---
 
 ## Features
 
 ### API
+
 - Built using **Express.js**, **MongoDB**, and **Passport** for authentication.
 - Secure and scalable RESTful endpoints.
 - Supports authentication and role-based access control.
@@ -19,6 +29,7 @@ The **Visitors Management Solution** is a comprehensive system designed to strea
 - Provides real-time data synchronization between the web and desktop apps.
 
 ### Web Application
+
 - Developed using **Vite**, **React**, and **Fluent UI**.
 - Admin dashboard for managing visitors and schedules.
 - Reporting and analytics for visitor data.
@@ -26,6 +37,7 @@ The **Visitors Management Solution** is a comprehensive system designed to strea
 - Responsive design for seamless usage on all devices.
 
 ### Desktop Application
+
 - Built with **Electron**, **Vite**, **Fluent UI**, and offline support using **MongoDB**.
 - Quick check-in and check-out for visitors at reception.
 - Barcode/QR code scanning for efficient visitor management.
@@ -37,6 +49,7 @@ The **Visitors Management Solution** is a comprehensive system designed to strea
 ## Installation
 
 ### API
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/Souieh/visitors-management-solution.git
@@ -56,6 +69,7 @@ The **Visitors Management Solution** is a comprehensive system designed to strea
    ```
 
 ### Web Application
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/Souieh/visitors-management-solution.git
@@ -75,6 +89,7 @@ The **Visitors Management Solution** is a comprehensive system designed to strea
    ```
 
 ### Desktop Application
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/Souieh/visitors-management-solution.git
@@ -102,19 +117,21 @@ The **Visitors Management Solution** is a comprehensive system designed to strea
 ## Usage
 
 ### API
+
 - The API documentation is available at `/docs` endpoint after starting the server.
 
 ### Web Application
+
 - Access the web app on the dev server (for local development).
 - Log in with admin credentials to manage visitors and view reports.
 
 ### Desktop Application
+
 - Launch the app and use the visitor check-in/check-out feature.
 - Use barcode/QR code scanning for faster operations.
 
 ---
 
-
 ## License
-This project is licensed under the [MIT License](LICENSE).
 
+This project is licensed under the [MIT License](LICENSE).
